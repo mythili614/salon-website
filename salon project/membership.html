@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Membership - Luxe Salon</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Epilogue',sans-serif;
+}
+
+body{
+  background:#4b1f2d;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* ================= HEADER ================= */
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 60px;
+  border-bottom:3px solid #E8306E;
+}
+
+.logo{
+  color:#E8306E;
+  font-size:22px;
+  font-weight:700;
+}
+
+nav a{
+  margin:0 20px;
+  color:white;
+  text-decoration:none;
+}
+
+.profile{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  overflow:hidden;      /* important */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.profile img{
+  width:100%;
+  height:100%;
+  object-fit:cover;   
+}
+
+
+
+
+
+
+.membership-hero{
+  background:#5b2435;
+  padding:40px 60px;
+}
+
+.hero-image{
+  position:relative;
+  height:420px;
+  border-radius:20px;
+  overflow:hidden;
+  background:url("salon-used images_Page_06_Image_0001.jpg") center/cover no-repeat;
+}
+
+/* Dark overlay */
+.hero-image::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.35);
+}
+
+/* Center content */
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  padding:20px;
+  z-index:2;
+}
+
+.hero-overlay h1{
+  font-size:42px;
+  font-weight:700;
+  margin-bottom:20px;
+}
+
+.hero-overlay p{
+  max-width:800px;
+  font-size:16px;
+  margin-bottom:30px;
+  line-height:1.6;
+}
+
+.join-btn{
+  background:#E8306E;
+  color:white;
+  padding:14px 40px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+
+
+
+
+.plans-section{
+  background:#5b2435;
+  padding:80px 60px;
+  color:white;
+}
+
+.plans-title{
+  font-size:22px;
+  margin-bottom:50px;
+}
+
+.plans-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:40px;
+}
+
+.plan-card{
+  background:#6d2a41;
+  padding:30px;
+  border-radius:15px;
+  position:relative;
+}
+
+/* Border glow colors */
+.silver{
+  border:2px solid #00cfff;
+  box-shadow:0 0 10px #00cfff;
+}
+
+.gold{
+  border:2px solid #00ff6a;
+  box-shadow:0 0 10px #00ff6a;
+}
+
+.platinum{
+  border:2px solid #a020f0;
+  box-shadow:0 0 10px #a020f0;
+}
+
+.plan-card h4{
+  margin-bottom:15px;
+  font-size:16px;
+}
+
+.plan-card h1{
+  font-size:36px;
+  margin-bottom:20px;
+}
+
+.plan-card h1 span{
+  font-size:14px;
+  font-weight:normal;
+}
+
+.select-btn{
+  width:100%;
+  padding:12px;
+  border-radius:25px;
+  border:1px solid #E8306E;
+  background:transparent;
+  color:white;
+  margin-bottom:20px;
+  cursor:pointer;
+}
+
+.plan-card ul{
+  list-style:none;
+  font-size:14px;
+  line-height:2;
+}
+
+/* Most Popular Badge */
+.badge{
+  position:absolute;
+  top:20px;
+  right:20px;
+  background:#E8306E;
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:12px;
+}
+
+
+
+
+
+.comparison-section{
+  background:#5b2435;
+  padding:60px;
+  color:white;
+}
+
+.comparison-title{
+  font-size:22px;
+  margin-bottom:30px;
+}
+
+.table-wrapper{
+  border-radius:15px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.2);
+}
+
+.comparison-table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+.comparison-table thead{
+  background:#E8306E;
+}
+
+.comparison-table th{
+  padding:18px;
+  text-align:left;
+  font-weight:500;
+}
+
+.comparison-table td{
+  padding:20px;
+  border-top:1px solid rgba(255,255,255,0.2);
+  color:#e0c7d2;
+}
+
+
+
+
+.works-section{
+  background:#5b2435;
+  padding:60px;
+  color:white;
+}
+
+.works-title{
+  font-size:22px;
+  margin-bottom:40px;
+}
+
+.works-container{
+  position:relative;
+  padding-left:40px;
+}
+
+/* Vertical dotted line */
+.works-container::before{
+  content:"";
+  position:absolute;
+  left:18px;
+  top:10px;
+  height:85%;
+  border-left:2px dashed rgba(255,255,255,0.4);
+}
+
+.step{
+  display:flex;
+  align-items:flex-start;
+  margin-bottom:40px;
+  position:relative;
+}
+
+.icon{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  margin-right:20px;
+}
+
+.content h4{
+  margin:0 0 6px;
+  font-size:16px;
+}
+
+.content p{
+  margin:0;
+  color:#e0aab8;
+  font-size:14px;
+}
+
+
+
+
+.faq-section{
+  background:#5b2435;
+  padding:60px;
+  color:white;
+}
+
+.faq-title{
+  font-size:22px;
+  margin-bottom:30px;
+}
+
+.faq-item{
+  margin-bottom:20px;
+}
+
+.faq-question{
+  width:100%;
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.4);
+  color:white;
+  padding:18px 20px;
+  border-radius:15px;
+  text-align:left;
+  font-size:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
+}
+
+.faq-answer{
+  display:none;
+  padding:15px 20px;
+  font-size:13px;
+  color:#e0aab8;
+}
+
+.arrow{
+  font-size:18px;
+}
+
+
+
+
+
+
+.testimonial-section{
+  background:#5b2435;
+  padding:60px;
+  color:white;
+}
+
+.testimonial-title{
+  font-size:22px;
+  margin-bottom:30px;
+}
+
+.testimonial-item{
+  margin-bottom:40px;
+}
+
+.testimonial-item h4{
+  margin:0;
+  font-size:16px;
+}
+
+.time{
+  font-size:13px;
+  color:#e0aab8;
+}
+
+.stars{
+  color:#ff2e63;
+  font-size:18px;
+  margin:10px 0;
+}
+
+.review{
+  font-size:14px;
+  line-height:1.6;
+  color:#f5d9e2;
+  max-width:900px;
+}
+
+.actions{
+  margin-top:10px;
+  color:#e0aab8;
+  font-size:14px;
+  display:flex;
+  gap:20px;
+}
+
+/* CTA */
+.cta-section{
+  background:#5b2435;
+  text-align:center;
+  padding:80px 20px;
+  color:white;
+}
+
+.cta-section h1{
+  font-size:40px;
+  margin-bottom:30px;
+}
+
+.cta-btn{
+  padding:15px 40px;
+  border-radius:30px;
+  border:2px solid #E8306E;
+  background:#ffffff;
+  color:#E8306E;
+  font-weight:600;
+  font-size:16px;
+  cursor:pointer;
+}
+
+
+
+
+
+.footer{
+  background: linear-gradient(to right, #111, #1a1a1a);
+  color:#ccc;
+  padding:80px 60px 40px 60px;
+}
+
+.footer-container{
+  display:grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap:60px;
+}
+
+.footer-logo{
+  color:#E8306E;
+  font-size:22px;
+  font-weight:600;
+  margin-bottom:20px;
+}
+
+.social-icons{
+  display:flex;
+  gap:20px;
+}
+
+.social-icons span{
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  background:#2a2a2a;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.footer-col h4{
+  margin-bottom:20px;
+  color:white;
+}
+
+.footer-col p{
+  margin-bottom:12px;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.footer-col p:hover{
+  color:#E8306E;
+}
+
+.footer-line{
+  margin:60px 0 30px 0;
+  border:0.5px solid #333;
+}
+
+.footer-bottom{
+  text-align:center;
+  font-size:14px;
+  color:#888;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Luxe Salon</div>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="membership.html">Membership</a>
+  </nav>
+ <div class="profile">
+   <img src="salon-used images_Page_01_Image_0001.jpg" alt="Profile">
+</div>
+</header>
+
+
+
+
+<section class="membership-hero">
+
+  <div class="hero-image">
+
+    <div class="hero-overlay">
+      <h1>Become a Salon Member & Save More</h1>
+
+      <p>
+        Unlock exclusive benefits, significant discounts on all services, and priority booking.
+        Elevate your salon experience with our membership plans.
+      </p>
+
+      <button class="join-btn">Join Membership</button>
+    </div>
+
+  </div>
+
+</section>
+
+
+
+
+
+
+<section class="plans-section">
+
+  <h2 class="plans-title">Membership Plans</h2>
+
+  <div class="plans-grid">
+
+    <!-- Silver Plan -->
+    <div class="plan-card silver">
+      <h4>Silver Plan - Monthly</h4>
+      <h1>$49 <span>/month</span></h1>
+
+      <button class="select-btn">Select Plan</button>
+
+      <ul>
+        <li>✓ 10% off all services</li>
+        <li>✓ 1 free add-on service per month</li>
+        <li>✓ Priority booking</li>
+      </ul>
+    </div>
+
+    <!-- Gold Plan -->
+    <div class="plan-card gold">
+      <div class="badge">Most Popular</div>
+
+      <h4>Gold Plan - Quarterly</h4>
+      <h1>$129 <span>/quarter</span></h1>
+
+      <button class="select-btn">Select Plan</button>
+
+      <ul>
+        <li>✓ 15% off all services</li>
+        <li>✓ 2 free add-on services per quarter</li>
+        <li>✓ Priority booking</li>
+      </ul>
+    </div>
+
+    <!-- Platinum Plan -->
+    <div class="plan-card platinum">
+      <h4>Platinum Plan - Yearly</h4>
+      <h1>$399 <span>/year</span></h1>
+
+      <button class="select-btn">Select Plan</button>
+
+      <ul>
+        <li>✓ 20% off all services</li>
+        <li>✓ 4 free add-on services per year</li>
+        <li>✓ Priority booking</li>
+      </ul>
+    </div>
+
+  </div>
+
+</section>
+
+
+
+
+
+
+
+<section class="comparison-section">
+
+  <h2 class="comparison-title">Plan Comparison</h2>
+
+  <div class="table-wrapper">
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Benefit</th>
+          <th>Silver Plan</th>
+          <th>Gold Plan</th>
+          <th>Platinum Plan</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Discount on Services</td>
+          <td>10%</td>
+          <td>15%</td>
+          <td>20%</td>
+        </tr>
+
+        <tr>
+          <td>Free Add-on Services</td>
+          <td>1 per month</td>
+          <td>2 per quarter</td>
+          <td>4 per year</td>
+        </tr>
+
+        <tr>
+          <td>Priority Booking</td>
+          <td>Included</td>
+          <td>Included</td>
+          <td>Included</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+
+
+
+
+<section class="works-section">
+
+  <h2 class="works-title">How Membership Works</h2>
+
+  <div class="works-container">
+
+    <div class="step">
+      <div class="icon">🖱</div>
+      <div class="content">
+        <h4>Choose Your Plan</h4>
+        <p>Select the membership plan that best suits your needs and preferences.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="icon">💳</div>
+      <div class="content">
+        <h4>Pay</h4>
+        <p>Complete the payment process to activate your membership.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="icon">⭐</div>
+      <div class="content">
+        <h4>Enjoy Benefits</h4>
+        <p>Start enjoying exclusive discounts, free add-ons, and priority booking.</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+
+
+
+
+
+
+<section class="faq-section">
+
+  <h2 class="faq-title">Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      How long is my membership valid?
+      <span class="arrow">⌄</span>
+    </button>
+    <div class="faq-answer">
+      Membership validity depends on the selected plan (Monthly, Quarterly, or Yearly).
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      Can I cancel my membership?
+      <span class="arrow">⌄</span>
+    </button>
+    <div class="faq-answer">
+      Yes, you can cancel anytime. Terms may apply based on your plan.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      Do you offer refunds?
+      <span class="arrow">⌄</span>
+    </button>
+    <div class="faq-answer">
+      Refunds are subject to our cancellation and refund policy.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      What are the rules for using my membership benefits?
+      <span class="arrow">⌄</span>
+    </button>
+    <div class="faq-answer">
+      Benefits can be used during the active membership period and cannot be transferred.
+    </div>
+  </div>
+
+</section>
+
+
+
+
+<section class="testimonial-section">
+
+  <h2 class="testimonial-title">Member Testimonials</h2>
+
+  <!-- Testimonial 1 -->
+  <div class="testimonial-item">
+    <h4>Sophia Bennett</h4>
+    <span class="time">2 months ago</span>
+
+    <div class="stars">★★★★★</div>
+
+    <p class="review">
+      "I love my Silver Plan! The discounts are fantastic, and I always get my preferred appointment times. It’s a game-changer for regular salon visits."
+    </p>
+
+    <div class="actions">
+      <span>👍 15</span>
+      <span>👎 2</span>
+    </div>
+  </div>
+
+  <!-- Testimonial 2 -->
+  <div class="testimonial-item">
+    <h4>Olivia Carter</h4>
+    <span class="time">4 months ago</span>
+
+    <div class="stars">★★★★★</div>
+
+    <p class="review">
+      "The Gold Plan is perfect for me. The quarterly free add-ons are a great bonus, and the priority booking ensures I never miss out on my favorite stylist."
+    </p>
+
+    <div class="actions">
+      <span>👍 12</span>
+      <span>👎 1</span>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <h1>Start Saving Today</h1>
+  <button class="cta-btn">Get Membership</button>
+</section>
+
+
+
+
+
+
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- Column 1 -->
+    <div class="footer-col">
+      <h2 class="footer-logo">Luxe Salon</h2>
+
+      <div class="social-icons">
+        <span>f</span>
+        <span>t</span>
+        <span>ig</span>
+        <span>in</span>
+      </div>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="footer-col">
+      <h4>Terms & Policies</h4>
+      <p>Terms of Service</p>
+      <p>Privacy Policy</p>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="footer-col">
+      <h4>Home</h4>
+      <p>Service</p>
+      <p>Membership</p>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>(+234) 8089466435</p>
+      <p>agencycr@gmail.com</p>
+    </div>
+
+  </div>
+
+  <hr class="footer-line">
+
+  <div class="footer-bottom">
+    Copyright, Luxe Salon 2022. All rights reserved.
+  </div>
+
+</footer>
+</body>
+</html>

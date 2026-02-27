@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxe Salon</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Epilogue',sans-serif;
+}
+
+body{
+  background:#4b1f2d;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* ================= HEADER ================= */
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 60px;
+  border-bottom:3px solid #E8306E;
+}
+
+.logo{
+  color:#E8306E;
+  font-size:22px;
+  font-weight:700;
+}
+
+nav a{
+  margin:0 20px;
+  color:white;
+  text-decoration:none;
+}
+
+.login-btn{
+  padding:10px 25px;
+  background:#ff2e78;   /* pink theme color */
+  color:white;
+  text-decoration:none;
+  border-radius:25px;
+  font-weight:600;
+  transition:0.3s ease;
+}
+
+.login-btn:hover{
+  background:white;
+  color:#ff2e78;
+  border:2px solid #ff2e78;
+}
+
+
+/* ================= HERO ================= */
+
+.hero{
+  height:80vh; /* full height இல்ல */
+  background: url("hero.jpg.png");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+
+  position:relative;
+}
+
+/* Overlay remove pannala, instead brightness use pannuvom */
+.hero::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.2); /* small overlay only */
+}
+
+.hero-content{
+  position:relative;
+  z-index:1;
+}
+
+.hero h1{
+  font-size:48px;
+  margin-bottom:20px;
+}
+
+.hero p{
+  margin-bottom:30px;
+}
+
+.btn{
+  padding:15px 40px;
+  border-radius:30px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  margin:10px;
+}
+
+.primary{
+  background:#E8306E;
+  color:white;
+}
+
+.outline{
+  background:white;
+  color:#E8306E;
+}
+
+/* ================= POPUPS ================= */
+
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.75);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+.popup-content{
+  width:500px;
+  background:#5b2435;
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  position:relative;
+}
+
+.popup h2{
+  margin-bottom:20px;
+}
+
+.popup input, .popup select{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:10px;
+  border:none;
+}
+
+.payment-option{
+  background:#ccc;
+  color:black;
+  padding:15px;
+  border-radius:20px;
+  margin:15px 0;
+  cursor:pointer;
+}
+
+.credit-form{
+  display:none;
+  background:#eee;
+  padding:20px;
+  border-radius:15px;
+  margin-top:10px;
+}
+
+.success-icon{
+  font-size:70px;
+  color:#2ecc71;
+}
+
+.close{
+  position:absolute;
+  right:15px;
+  top:10px;
+  cursor:pointer;
+  font-size:18px;
+}
+
+/* Responsive */
+@media(max-width:600px){
+  .popup-content{
+    width:90%;
+  }
+  header{
+    padding:15px 20px;
+  }
+}
+
+
+
+
+
+
+
+.services-container{
+  display:flex;
+  justify-content:center;   /* center horizontally */
+  align-items:center;
+  gap:40px;                 /* space between cards */
+  flex-wrap:wrap;           /* responsive */
+  padding:40px 0;
+}
+
+.service-card{
+  text-align:center;
+}
+
+.service-card img{
+  width:220px;
+  height:220px;
+  object-fit:cover;
+  border-radius:20px;
+}
+
+/* Overlay */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Large Modal */
+.popup-box {
+  width: 85%;
+  max-width: 1100px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #5b2435;
+  padding: 40px;
+  border-radius: 20px;
+  position: relative;
+  color: white;
+}
+
+/* Close Button */
+.close-btn {
+  position: absolute;
+  right: 25px;
+  top: 20px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Service Card Grid */
+.popup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.popup-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.popup-card h4 {
+  margin-top: 15px;
+}
+
+.popup-card p {
+  color: #d9a6b5;
+  font-size: 14px;
+}
+
+
+
+
+
+
+
+
+
+.why-section{
+  padding:80px 60px;
+  background:#5b2435;
+}
+
+.section-title{
+  color:white;
+  font-size:28px;
+  font-weight:600;
+  margin-bottom:50px;
+}
+
+.why-grid{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:40px;
+}
+
+.why-card{
+  background:#f1f1f1;
+  padding:30px;
+  border-radius:12px;
+  min-height:240px;
+}
+
+.why-card .icon{
+  font-size:22px;
+  margin-bottom:15px;
+   width:28px;
+  height:28px;
+  stroke:black;
+}
+
+.why-card h3{
+  margin-bottom:10px;
+  font-size:18px;
+  color:#000;
+}
+
+.why-card p{
+  font-size:14px;
+  color:#7a4a57;
+  line-height:1.6;
+}
+
+
+
+
+
+
+
+.testimonial-section{
+  background:#5b2435;
+  padding:60px;
+}
+
+.testimonial-title{
+  color:white;
+  font-size:22px;
+  margin-bottom:30px;
+}
+
+.testimonial-card{
+  background:#e9e6e8;
+  border-radius:20px;
+  padding:30px;
+}
+
+.testimonial-header{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.profile-img{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.testimonial-header h4{
+  margin:0;
+  font-size:16px;
+  color:#000;
+}
+
+.time{
+  font-size:13px;
+  color:#9c5b6c;
+}
+
+.stars{
+  color:#E8306E;
+  font-size:18px;
+  margin:15px 0;
+}
+
+.review-text{
+  color:#333;
+  line-height:1.6;
+  font-size:15px;
+}
+
+.review-actions{
+  margin-top:15px;
+  color:#9c5b6c;
+  font-size:14px;
+}
+
+
+
+
+
+
+/* Wrapper */
+.cta-wrapper{
+  background:#5b2435;
+  padding:0 20px 120px 20px;
+}
+
+/* Top Image */
+.cta-image{
+  width:100%;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.cta-image img{
+  width:100%;
+  height:300px;
+  object-fit:cover;
+  border-radius:20px;
+}
+
+/* Content Area */
+.cta-content{
+  text-align:center;
+  color:white;
+  margin-top:80px;
+  max-width:900px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.cta-content h1{
+  font-size:48px;
+  font-weight:700;
+  margin-bottom:20px;
+}
+
+.cta-content p{
+  font-size:18px;
+  margin-bottom:40px;
+  opacity:0.9;
+}
+
+/* Buttons */
+.cta-buttons{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:16px 45px;
+  border-radius:40px;
+  font-weight:600;
+  font-size:16px;
+  cursor:pointer;
+  border:none;
+}
+
+.primary{
+  background:#E8306E;
+  color:white;
+}
+
+.outline{
+  background:white;
+  color:#E8306E;
+  border:2px solid #E8306E;
+}
+
+
+
+
+
+
+
+.footer{
+  background: linear-gradient(to right, #111, #1a1a1a);
+  color:#ccc;
+  padding:80px 60px 40px 60px;
+}
+
+.footer-container{
+  display:grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap:60px;
+}
+
+.footer-logo{
+  color:#E8306E;
+  font-size:22px;
+  font-weight:600;
+  margin-bottom:20px;
+}
+
+.social-icons{
+  display:flex;
+  gap:20px;
+}
+
+.social-icons span{
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  background:#2a2a2a;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.footer-col h4{
+  margin-bottom:20px;
+  color:white;
+}
+
+.footer-col p{
+  margin-bottom:12px;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.footer-col p:hover{
+  color:#E8306E;
+}
+
+.footer-line{
+  margin:60px 0 30px 0;
+  border:0.5px solid #333;
+}
+
+.footer-bottom{
+  text-align:center;
+  font-size:14px;
+  color:#888;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Luxe Salon</div>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="membership.html">Membership</a>
+  </nav>
+ <div class="nav-right">
+  <button class="login-btn" onclick="openPopup('login')">Login</button>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Book Your Perfect Salon Appointment</h1>
+    <p>Experience the ultimate beauty and relaxation</p>
+    <button class="btn primary" onclick="openPopup('service')">Book Appointment</button>
+    <button class="btn outline" onclick="openPopup('membership')">Get Membership</button>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+<div class="popup" id="login">
+  <div class="popup-content">
+    <span class="close" onclick="closeAll()">✖</span>
+    <h2>Login</h2>
+    <input type="email" placeholder="Email">
+    <input type="password" placeholder="Password">
+    <button class="btn primary" onclick="closeAll()">Login</button>
+  </div>
+</div>
+
+
+<section class="services">
+  <div class="services-container">
+    
+    <div class="service-card" onclick="openPopup('hairPopup')">
+      <img src="salon-used images_Page_12_Image_0001.jpg">
+      <h3>Hair</h3>
+    </div>
+
+    <div class="service-card" onclick="openPopup('facialPopup')">
+      <img src="salon-used images_Page_12_Image_0002.jpg">
+      <h3>Facial</h3>
+    </div>
+
+    <div class="service-card" onclick="openPopup('spaPopup')">
+      <img src="salon-used images_Page_12_Image_0003.jpg">
+      <h3>Spa</h3>
+    </div>
+
+    <div class="service-card" onclick="openPopup('makeupPopup')">
+      <img src="salon-used images_Page_12_Image_0004.jpg">
+      <h3>Makeup</h3>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<div class="popup" id="hairPopup">
+  <div class="popup-box">
+    <span class="close-btn" onclick="closeAll()">✖</span>
+
+    <h2>Our Hair Services</h2>
+
+
+<div class="service-card" onclick="openPopup('hairPopup')">
+  <img src="salon-used images_Page_12_Image_0001.jpg">
+  <h3>Hair</h3>
+</div>
+
+<div class="service-card" onclick="openPopup('facialPopup')">
+  <img src="salon-used images_Page_12_Image_0002.jpg">
+  <h3>Facial</h3>
+</div>
+
+<div class="service-card" onclick="openPopup('spaPopup')">
+  <img src="salon-used images_Page_12_Image_0003.jpg">
+  <h3>Spa</h3>
+</div>
+
+<div class="service-card" onclick="openPopup('makeupPopup')">
+  <img src="salon-used images_Page_12_Image_0004.jpg">
+  <h3>Makeup</h3>
+</div>
+      <div class="popup-grid">
+
+  <div class="popup-card">
+    <img src="salon-used images_Page_12_Image_0005.jpg">
+    <h4>Women's Hair Cut</h4>
+    <p>Trendy cuts tailored to your style</p>
+  </div>
+
+  <div class="popup-card">
+    <img src="salon-used images_Page_12_Image_0006.jpg">
+    <h4>Men's Hair Cut</h4>
+    <p>Precision cuts for a sharp look</p>
+  </div>
+
+  <div class="popup-card">
+    <img src="salon-used images_Page_13_Image_0001.jpg">
+    <h4>Kids Hair Cut</h4>
+    <p>Fun and safe cuts</p>
+  </div>
+
+  <div class="popup-card">
+    <img src="salon-used images_Page_13_Image_0002.jpg">
+    <h4>Hair Coloring</h4>
+    <p>Vibrant colors and highlights</p>
+  </div>
+
+</div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="popup" id="facialPopup">
+  <div class="popup-box">
+    <span class="close-btn" onclick="closeAll()">✖</span>
+
+    <h2>Skin Care Services</h2>
+
+    <div class="popup-grid">
+
+      <div class="popup-card">
+        <img src="salon-used images_Page_09_Image_0002.jpg">
+        <h4>Facial</h4>
+        <p>Deep cleansing and hydration</p>
+      </div>
+
+      <div class="popup-card">
+        <img src="salon-used images_Page_09_Image_0003.jpg">
+        <h4>Clean-Up</h4>
+        <p>Quick and effective cleansing</p>
+      </div>
+
+      <div class="popup-card">
+        <img src="salon-used images_Page_10_Image_0001.jpg">
+        <h4>Acne Treatment</h4>
+        <p>Reduce acne and breakouts</p>
+      </div>
+
+      <div class="popup-card">
+        <img src="salon-used images_Page_10_Image_0002.jpg">
+        <h4>Anti-Aging</h4>
+        <p>Rejuvenating treatments</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+<div class="popup" id="spaPopup">
+  <div class="popup-box">
+    <span class="close-btn" onclick="closeAll()">✖</span>
+
+    <h2>Our Spa Services</h2>
+
+    <div class="popup-grid">
+
+      <div class="popup-card">
+        <img src="salon-used images_Page_06_Image_0003.jpg">
+        <h4>Body Massage</h4>
+        <p>60 mins | $80</p>
+      </div>
+
+      <div class="popup-card">
+        <img src="salon-used images_Page_07_Image_0002.jpg">
+        <h4>Head Massage</h4>
+        <p>30 mins | $45</p>
+      </div>
+
+      <div class="popup-card">
+        <img src="  salon-used images_Page_07_Image_0003.jpg">
+        <h4>Aroma Therapy</h4>
+        <p>75 mins | $100</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<div class="popup" id="makeupPopup">
+  <div class="popup-box">
+    <span class="close-btn" onclick="closeAll()">✖</span>
+
+    <h2>Our Makeup Services</h2>
+
+    <div style="display:flex; gap:30px; margin-top:30px; flex-wrap:wrap;">
+
+      <img src="salon-used images_Page_05_Image_0001.jpg" style="width:45%; border-radius:20px;">
+
+      <div style="width:50%;">
+        <h3>Bridal Makeup</h3>
+        <p>Look radiant on your special day.</p>
+        <p>Price: $450 | Duration: 3 hours</p>
+        <button class="btn primary">Book Now</button>
+      </div>
+
+    </div>
+
+  </div>
+</div> 
+
+
+
+
+
+
+
+
+<section class="why-section">
+  <h2 class="section-title">Why Choose Us</h2>
+
+  <div class="why-grid">
+
+    <div class="why-card">
+      <div class="icon">✂</div>
+      <h3>Expert Stylists</h3>
+      <p>
+        Our team of highly skilled stylists are passionate about creating
+        stunning looks tailored to your individual style.
+      </p>
+    </div>
+
+    <div class="why-card">
+      <div class="icon">$</div>
+      <h3>Affordable Pricing</h3>
+      <p>
+        We offer competitive pricing without compromising on quality,
+        ensuring you receive exceptional value.
+      </p>
+    </div>
+
+    <div class="why-card">
+      <div class="icon">✔</div>
+      <h3>Hygienic</h3>
+      <p>
+        We maintain the highest standards of cleanliness and hygiene
+        to ensure a safe and comfortable experience.
+      </p>
+    </div>
+
+    <div class="why-card">
+      <div class="icon">📅</div>
+      <h3>Easy Booking</h3>
+      <p>
+        Our user-friendly online booking system makes it easy
+        to schedule your appointments at your convenience.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+
+<section class="testimonial-section">
+  <h2 class="testimonial-title">Testimonials</h2>
+
+  <div class="testimonial-card">
+
+    <div class="testimonial-header">
+      <img src="salon-used images_Page_17_Image_0002.jpg" class="profile-img">
+
+      <div>
+        <h4>Sophia Bennett</h4>
+        <span class="time">2 months ago</span>
+      </div>
+    </div>
+
+    <div class="stars">
+      ★ ★ ★ ★ ★
+    </div>
+
+    <p class="review-text">
+      I had an amazing experience at Luxe Salon! The staff was incredibly friendly
+      and professional, and I absolutely loved my new haircut. I highly recommend
+      this salon to anyone looking for top-notch service and a stylish, modern look.
+    </p>
+
+    <div class="review-actions">
+      👍 <span>10</span>
+      &nbsp;&nbsp;
+      👎 <span>1</span>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+<section class="cta-wrapper">
+
+  <!-- Top Image -->
+  <div class="cta-image">
+    <img src="home1.jpg.png" alt="Salon">
+  </div>
+
+  <!-- Bottom Content -->
+  <div class="cta-content">
+    <h1>Book Your Perfect Salon Appointment</h1>
+    <p>
+      Experience the ultimate in beauty and relaxation with our expert team and luxurious treatments.
+    </p>
+
+    <div class="cta-buttons">
+      <button class="btn primary">Book Appointment</button>
+      <button class="btn outline">Get Membership</button>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- SERVICE POPUP -->
+<div class="popup" id="service">
+  <div class="popup-content">
+    <span class="close" onclick="closeAll()">✖</span>
+    <h2>Service Details</h2>
+    <select>
+      <option>Select Service</option>
+      <option>Haircut</option>
+      <option>Facial</option>
+    </select>
+    <input type="date">
+    <input type="time">
+    <h3>Total: $120</h3>
+    <button class="btn primary" onclick="openPayment()">Proceed to Payment</button>
+  </div>
+</div>
+
+<!-- PAYMENT POPUP -->
+<div class="popup" id="payment">
+  <div class="popup-content">
+    <span class="close" onclick="closeAll()">✖</span>
+    <h2>Secure Payment</h2>
+
+    <div class="payment-option" onclick="showCredit()">Credit / Debit Card</div>
+    <div class="payment-option">UPI Payment</div>
+
+    <div class="credit-form" id="creditForm">
+      <input placeholder="Card Number">
+      <input placeholder="Cardholder Name">
+      <input placeholder="Expiry">
+      <input placeholder="CVV">
+      <button class="btn primary" onclick="confirmBooking()">Pay & Confirm Booking</button>
+    </div>
+  </div>
+</div>
+
+<!-- MEMBERSHIP POPUP -->
+<div class="popup" id="membership">
+  <div class="popup-content">
+    <span class="close" onclick="closeAll()">✖</span>
+    <h2>Membership - Gold</h2>
+    <div class="payment-option" onclick="showCredit()">Credit / Debit Card</div>
+
+    <div class="credit-form" id="creditForm2">
+      <input placeholder="Card Number">
+      <input placeholder="Cardholder Name">
+      <input placeholder="Expiry">
+      <input placeholder="CVV">
+      <button class="btn primary" onclick="activateMembership()">Pay & Activate Membership</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS POPUPS -->
+
+<div class="popup" id="bookingSuccess">
+  <div class="popup-content">
+    <div class="success-icon">✔</div>
+    <h2>Appointment Booked Successfully</h2>
+    <button class="btn primary" onclick="closeAll()">Go To Home</button>
+  </div>
+</div>
+
+<div class="popup" id="membershipSuccess">
+  <div class="popup-content">
+    <h2>Membership Activated</h2>
+    <button class="btn primary" onclick="closeAll()">Go To Home</button>
+  </div>
+</div>
+
+
+
+
+
+
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- Column 1 -->
+    <div class="footer-col">
+      <h2 class="footer-logo">Luxe Salon</h2>
+
+      <div class="social-icons">
+        <span>f</span>
+        <span>t</span>
+        <span>ig</span>
+        <span>in</span>
+      </div>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="footer-col">
+      <h4>Terms & Policies</h4>
+      <p>Terms of Service</p>
+      <p>Privacy Policy</p>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="footer-col">
+      <h4>Home</h4>
+      <p>Service</p>
+      <p>Membership</p>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>(+234) 8089466435</p>
+      <p>agencycr@gmail.com</p>
+    </div>
+
+  </div>
+
+  <hr class="footer-line">
+
+  <div class="footer-bottom">
+    Copyright, Luxe Salon 2022. All rights reserved.
+  </div>
+
+</footer>
+
+<script>
+
+
+function openPayment(){
+  document.getElementById("service").style.display="none";
+  document.getElementById("payment").style.display="flex";
+}
+
+function showCredit(){
+  document.querySelectorAll(".credit-form").forEach(el=>el.style.display="block");
+}
+
+function confirmBooking(){
+  closeAll();
+  document.getElementById("bookingSuccess").style.display="flex";
+}
+
+function activateMembership(){
+  closeAll();
+  document.getElementById("membershipSuccess").style.display="flex";
+}
+
+function closeAll(){
+  document.querySelectorAll(".popup").forEach(p=>p.style.display="none");
+}
+
+
+
+
+
+
+
+
+
+function openPopup(id){
+  closeAll();
+  document.getElementById(id).style.display="flex";
+}
+
+function closeAll(){
+  document.querySelectorAll(".popup").forEach(p=>{
+    p.style.display="none";
+  });
+}
+</script>
+
+</body>
+</html>
